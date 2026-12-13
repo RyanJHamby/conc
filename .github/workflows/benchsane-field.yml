@@ -15,7 +15,7 @@ on:
 jobs:
   bench:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,14 +24,15 @@ jobs:
         with:
           go-version: stable
       - id: bs
-        uses: RyanJHamby/benchsane@main
+        uses: RyanJHamby/benchsane@agent/pr-comment
         with:
           tool: go
           output-file-path: bench_output.txt
-          run: make bench > bench_output.txt
+          run: go test -run '^$' -bench . -benchtime 50ms ./pool/ > bench_output.txt  # short: live test of benchsane PR 114
           base: ${{ inputs.base || github.event.pull_request.base.sha }}
           aa: ${{ inputs.aa || false }}
-          max-minutes: 60
+          max-minutes: 10
+          runs: 6
           fail-on-alert: true
       - if: always()
         name: Print the report into the log
@@ -41,3 +42,26 @@ jobs:
         run: |
           cat "$REPORT" || true
           python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('ELAPSED', d['elapsed_seconds'], 'BLOCKS', d['design']['blocks'], 'COUNTS', d['counts'])" "$JSON" || true
+      - if: always() && steps.bs.outputs.report != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchsane-report
+          path: ${{ steps.bs.outputs.report }}
+
+  # Live test of benchsane PR 114 (mode: comment). Runs no PR code; only this job can write PR comments.
+  comment:
+    needs: bench
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: benchsane-report
+      - id: c
+        uses: RyanJHamby/benchsane@agent/pr-comment
+        with:
+          mode: comment
+          report-file: summary.md
+      - run: echo "comment-url=${{ steps.c.outputs.comment-url }}"
