@@ -1,0 +1,43 @@
+name: benchsane field test
+# Field test of benchsane (github.com/RyanJHamby/benchsane) as a drop-in for this project's
+# github-action-benchmark step. Fork-only; nothing here runs upstream.
+on:
+  workflow_dispatch:
+    inputs:
+      aa:
+        description: run the base against itself (A/A)
+        type: boolean
+        default: false
+      base:
+        description: baseline ref
+        default: origin/main
+  pull_request:
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - id: bs
+        uses: RyanJHamby/benchsane@main
+        with:
+          tool: go
+          output-file-path: bench_output.txt
+          run: make bench > bench_output.txt
+          base: ${{ inputs.base || github.event.pull_request.base.sha }}
+          aa: ${{ inputs.aa || false }}
+          max-minutes: 60
+          fail-on-alert: true
+      - if: always()
+        name: Print the report into the log
+        env:
+          REPORT: ${{ steps.bs.outputs.report }}
+          JSON: ${{ steps.bs.outputs.json }}
+        run: |
+          cat "$REPORT" || true
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('ELAPSED', d['elapsed_seconds'], 'BLOCKS', d['design']['blocks'], 'COUNTS', d['counts'])" "$JSON" || true
