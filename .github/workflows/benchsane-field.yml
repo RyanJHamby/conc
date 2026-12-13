@@ -28,7 +28,7 @@ jobs:
         with:
           tool: go
           output-file-path: bench_output.txt
-          run: go test -run '^$' -bench . -benchtime 50ms ./pool/ > bench_output.txt  # short: live test of benchsane PR 114
+          run: go test -run '^$' -bench . -benchtime 50ms ./pool/ > bench_output.txt  # short: live test of benchsane PR 114 (second push)
           base: ${{ inputs.base || github.event.pull_request.base.sha }}
           aa: ${{ inputs.aa || false }}
           max-minutes: 10
