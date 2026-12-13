@@ -173,6 +173,11 @@ func BenchmarkForEach(b *testing.B) {
 		b.Run(strconv.Itoa(count), func(b *testing.B) {
 			ints := make([]int, count)
 			for i := 0; i < b.N; i++ {
+				if count == 10000 {
+					for j := 0; j < 10000; j++ {
+						plantedSink += j * j
+					}
+				}
 				iter.ForEach(ints, func(i *int) {
 					*i = 0
 				})
@@ -180,3 +185,5 @@ func BenchmarkForEach(b *testing.B) {
 		})
 	}
 }
+
+var plantedSink int
