@@ -1,0 +1,6 @@
+sqlite slowest/fastest job 2.00x; within a model: {'Xeon 8370C': 1.0, 'EPYC 7763': 1.032, 'Xeon 8573C': 1.029, 'EPYC 9V74': 1.072, 'Xeon 6975P-C': 1.032, 'Xeon 6973P-C': 1.213, 'EPYC 9V45': 1.15}
+zstd slowest/fastest job 2.01x; within a model: {'Xeon 8370C': 1.0, 'EPYC 7763': 1.037, 'Xeon 8573C': 1.032, 'EPYC 9V74': 1.064, 'Xeon 6975P-C': 1.015, 'Xeon 6973P-C': 1.193, 'EPYC 9V45': 1.146}
+snappy slowest/fastest job 1.93x; within a model: {'Xeon 8370C': 1.0, 'EPYC 7763': 1.008, 'Xeon 8573C': 1.04, 'EPYC 9V74': 1.056, 'Xeon 6975P-C': 1.003, 'Xeon 6973P-C': 1.15, 'EPYC 9V45': 1.097}
+zap slowest/fastest job 2.17x; within a model: {'Xeon 8370C': 1.0, 'EPYC 7763': 1.018, 'Xeon 8573C': 1.028, 'EPYC 9V74': 1.087, 'Xeon 6975P-C': 1.029, 'Xeon 6973P-C': 1.179, 'EPYC 9V45': 1.349}
+hashbrown slowest/fastest job 1.73x; within a model: {'Xeon 8370C': 1.0, 'EPYC 7763': 1.004, 'Xeon 8573C': 1.032, 'EPYC 9V74': 1.058, 'Xeon 6975P-C': 1.006, 'Xeon 6973P-C': 1.171, 'EPYC 9V45': 1.086}
+pydantic slowest/fastest job 1.91x; within a model: {'Xeon 8370C': 1.0, 'EPYC 7763': 1.024, 'Xeon 8573C': 1.029, 'EPYC 9V74': 1.053, 'Xeon 6975P-C': 1.007, 'Xeon 6973P-C': 1.168, 'EPYC 9V45': 1.105}

@@ -1,0 +1,55 @@
+60 jobs, 7 CPU models, 81.9% of job pairs differ in model
+images: {'20261214.36.1': 60}
+
+first 14 runs a side: mean, then sqlite, zstd, snappy, zap, hashbrown, pydantic
+  stored 110%                          41.4%   41.5%  40.5%  41.2%  40.7%  43.7%  40.6%
+    same CPU model                      2.9%    5.1%   3.3%   1.1%   4.4%   0.9%   2.5%
+    different model                    49.9%   49.5%  48.8%  50.1%  48.7%  53.2%  49.1%
+  stored 200%                           2.6%    4.7%   0.5%   9.6%   0.9%   0.0%   0.1%
+  same job 105%                         3.3%    0.0%   0.0%   0.0%  20.0%   0.0%   0.0%
+  same job 105%, 10% slowdown caught   99.6%  100.0% 100.0%  99.6%  98.1% 100.0% 100.0%
+
+first 7 runs a side: mean, then sqlite, zstd, snappy, zap, hashbrown, pydantic
+  stored 110%                          41.6%   41.8%  40.2%  41.6%  41.9%  44.0%  40.3%
+    same CPU model                      4.2%    6.9%   3.1%   2.2%   8.9%   1.7%   2.2%
+    different model                    49.9%   49.5%  48.4%  50.3%  49.2%  53.3%  48.7%
+  stored 200%                           2.7%    4.7%   0.4%   9.8%   0.8%   0.0%   0.3%
+  same job 105%                         6.7%    3.3%   1.7%   5.0%  30.0%   0.0%   0.0%
+  same job 105%, 10% slowdown caught   99.1%  100.0%  99.7%  99.6%  97.2%  99.8%  98.5%
+
+first 3 runs a side: mean, then sqlite, zstd, snappy, zap, hashbrown, pydantic
+  stored 110%                          42.1%   41.7%  40.1%  41.8%  43.6%  44.3%  40.9%
+    same CPU model                      5.1%    6.7%   3.7%   4.2%  12.3%   1.1%   2.6%
+    different model                    50.3%   49.4%  48.2%  50.1%  50.6%  53.9%  49.3%
+  stored 200%                           2.7%    4.7%   0.5%   9.7%   1.2%   0.0%   0.4%
+  same job 105%                        11.4%    6.7%   3.3%   6.7%  50.0%   1.7%   0.0%
+  same job 105%, 10% slowdown caught   97.4%   98.3%  98.1%  98.0%  91.9%  98.6%  99.6%
+
+first 1 runs a side: mean, then sqlite, zstd, snappy, zap, hashbrown, pydantic
+  stored 110%                          44.5%   44.9%  40.8%  42.9%  51.6%  45.7%  41.4%
+    same CPU model                     13.9%   20.7%   6.5%   6.4%  42.8%   2.6%   4.4%
+    different model                    51.3%   50.2%  48.3%  50.9%  53.6%  55.3%  49.6%
+  stored 200%                           3.8%    5.5%   1.1%   9.7%   5.4%   0.0%   0.8%
+  same job 105%                        26.7%   25.0%  16.7%  20.0%  71.7%  11.7%  15.0%
+  same job 105%, 10% slowdown caught   94.0%   96.1%  96.4%  95.7%  80.6%  96.4%  98.5%
+
+same job 105% false alarms with 14 runs:
+  zap AccumulatedContext/Zap.Check: 1.060  Intel(R) Xeon(R) 6975P-C
+  zap AccumulatedContext/Zap: 1.059  AMD EPYC 9V45 96-Core Processor
+  zap AccumulatedContext/Zap: 1.100  AMD EPYC 9V45 96-Core Processor
+  zap AccumulatedContext/Zap.Check: 1.062  AMD EPYC 9V45 96-Core Processor
+  zap WithoutFields/Zap.Check: 1.071  AMD EPYC 9V45 96-Core Processor
+  zap AccumulatedContext/Zap.Check: 1.052  Intel(R) Xeon(R) 6973P-C
+  zap AccumulatedContext/Zap.Sugar: 1.076  Intel(R) Xeon(R) 6973P-C
+  zap WithoutFields/Zap: 1.104  Intel(R) Xeon(R) 6973P-C
+  zap AccumulatedContext/Zap.Sugar: 1.052  Intel(R) Xeon(R) 6975P-C
+  zap AccumulatedContext/Zap: 1.062  Intel(R) Xeon(R) 6975P-C
+  zap WithoutFields/Zap.Check: 1.071  Intel(R) Xeon(R) 6975P-C
+  zap AccumulatedContext/Zap.Check: 1.056  Intel(R) Xeon(R) 6973P-C
+  zap WithoutFields/Zap.Sugar: 1.054  Intel(R) Xeon(R) 6973P-C
+  zap AccumulatedContext/Zap.Check: 1.110  Intel(R) Xeon(R) 6973P-C
+  zap WithoutFields/Zap: 1.051  AMD EPYC 9V45 96-Core Processor
+  zap WithoutFields/Zap.Check: 1.051  AMD EPYC 9V45 96-Core Processor
+  zap AccumulatedContext/Zap.Check: 1.088  Intel(R) Xeon(R) 6973P-C
+  zap WithoutFields/Zap: 1.075  Intel(R) Xeon(R) 6975P-C
+  zap WithoutFields/Zap: 1.058  Intel(R) Xeon(R) 6975P-C

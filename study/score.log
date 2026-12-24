@@ -1,0 +1,78 @@
+60 jobs; CPUs: {'EPYC 9V74': 16, 'EPYC 7763': 15, 'EPYC 9V45': 11, 'Xeon 6975P-C': 7, 'Xeon 8573C': 5, 'Xeon 6973P-C': 5, 'Xeon 8370C': 1}; dropped project runs: 0
+
+sqlite: 60 jobs, 6 benchmarks, slowest/fastest job 1.78x to 2.39x
+  stored result, 105%    suite false  47.1%   per benchmark  40.9%   10% caught  59.2%
+  stored result, 110%    suite false  41.5%   per benchmark  36.2%   10% caught  49.2%
+  stored result, 120%    suite false  38.1%   per benchmark  29.0%   10% caught  37.1%
+  stored result, 150%    suite false  22.6%   per benchmark  11.4%   10% caught  18.0%
+  stored result, 200%    suite false   4.7%   per benchmark   0.9%   10% caught   2.9%
+  same job, 105%         suite false   0.0%   per benchmark   0.0%   10% caught 100.0%
+  same job, 110%         suite false   0.0%   per benchmark   0.0%   10% caught  39.2%
+  benchsane              suite false   0.0%   per benchmark   0.0%   10% caught  98.1%
+  stored 110%, same CPU model 0.0514018691588785, different 0.49516908212560384
+
+zstd: 60 jobs, 6 benchmarks, slowest/fastest job 1.66x to 2.58x
+  stored result, 105%    suite false  44.6%   per benchmark  39.8%   10% caught  60.1%
+  stored result, 110%    suite false  40.5%   per benchmark  34.9%   10% caught  49.9%
+  stored result, 120%    suite false  34.1%   per benchmark  27.5%   10% caught  35.5%
+  stored result, 150%    suite false  12.7%   per benchmark   7.2%   10% caught  13.1%
+  stored result, 200%    suite false   0.5%   per benchmark   0.2%   10% caught   1.5%
+  same job, 105%         suite false   0.0%   per benchmark   0.0%   10% caught 100.0%
+  same job, 110%         suite false   0.0%   per benchmark   0.0%   10% caught  45.3%
+  benchsane              suite false   0.0%   per benchmark   0.0%   10% caught  96.7%
+  stored 110%, same CPU model 0.03271028037383177, different 0.48757763975155277
+
+snappy: 60 jobs, 9 benchmarks, slowest/fastest job 1.57x to 2.98x
+  stored result, 105%    suite false  45.9%   per benchmark  37.3%   10% caught  62.3%
+  stored result, 110%    suite false  41.2%   per benchmark  32.7%   10% caught  49.8%
+  stored result, 120%    suite false  38.8%   per benchmark  21.5%   10% caught  33.2%
+  stored result, 150%    suite false  17.9%   per benchmark   6.6%   10% caught  10.1%
+  stored result, 200%    suite false   9.6%   per benchmark   1.5%   10% caught   2.8%
+  same job, 105%         suite false   0.0%   per benchmark   0.0%   10% caught  99.6%
+  same job, 110%         suite false   0.0%   per benchmark   0.0%   10% caught  50.4%
+  benchsane              suite false   0.0%   per benchmark   0.0%   10% caught  95.6%
+  stored 110%, same CPU model 0.010903426791277258, different 0.5013802622498275
+
+zap: 60 jobs, 9 benchmarks, slowest/fastest job 1.94x to 2.31x
+  stored result, 105%    suite false  45.5%   per benchmark  40.0%   10% caught  60.0%
+  stored result, 110%    suite false  40.7%   per benchmark  36.2%   10% caught  50.4%
+  stored result, 120%    suite false  34.8%   per benchmark  30.8%   10% caught  36.9%
+  stored result, 150%    suite false  14.4%   per benchmark   9.8%   10% caught  16.8%
+  stored result, 200%    suite false   0.9%   per benchmark   0.3%   10% caught   2.8%
+  same job, 105%         suite false  20.0%   per benchmark   3.5%   10% caught  98.1%
+  same job, 110%         suite false   5.0%   per benchmark   0.6%   10% caught  52.8%
+  benchsane              suite false   1.7%   per benchmark   0.4%   10% caught  79.3%
+  stored 110%, same CPU model 0.04361370716510903, different 0.48723257418909593
+
+hashbrown: 60 jobs, 7 benchmarks, slowest/fastest job 1.64x to 1.92x
+  stored result, 105%    suite false  51.3%   per benchmark  38.2%   10% caught  61.5%
+  stored result, 110%    suite false  43.7%   per benchmark  33.0%   10% caught  50.5%
+  stored result, 120%    suite false  33.9%   per benchmark  22.8%   10% caught  33.8%
+  stored result, 150%    suite false   7.3%   per benchmark   3.4%   10% caught   8.6%
+  stored result, 200%    suite false   0.0%   per benchmark   0.0%   10% caught   0.1%
+  same job, 105%         suite false   0.0%   per benchmark   0.0%   10% caught 100.0%
+  same job, 110%         suite false   0.0%   per benchmark   0.0%   10% caught  49.5%
+  benchsane              suite false   0.0%   per benchmark   0.0%   10% caught  96.0%
+  stored 110%, same CPU model 0.009345794392523364, different 0.5320910973084886
+
+pydantic: 60 jobs, 8 benchmarks, slowest/fastest job 1.83x to 2.03x
+  stored result, 105%    suite false  44.4%   per benchmark  39.0%   10% caught  61.3%
+  stored result, 110%    suite false  40.6%   per benchmark  36.1%   10% caught  49.0%
+  stored result, 120%    suite false  36.9%   per benchmark  30.2%   10% caught  36.6%
+  stored result, 150%    suite false  15.5%   per benchmark  11.7%   10% caught  17.3%
+  stored result, 200%    suite false   0.1%   per benchmark   0.0%   10% caught   1.7%
+  same job, 105%         suite false   0.0%   per benchmark   0.0%   10% caught 100.0%
+  same job, 110%         suite false   0.0%   per benchmark   0.0%   10% caught  49.0%
+  benchsane              suite false   3.3%   per benchmark   0.4%   10% caught  96.5%
+  stored 110%, same CPU model 0.024922118380062305, different 0.4906832298136646
+
+Mean over the projects, 95% interval from resampling jobs
+  stored 1.1          41.4%  (39.1% to 43.1%)
+  stored 2.0           2.6%  (1.4% to 4.0%)
+  same 1.05            3.3%  (1.7% to 5.0%)
+  same 1.1             0.8%  (0.0% to 1.9%)
+  benchsane            0.8%  (0.0% to 2.2%)
+  same caught 1.05    99.6%  (99.4% to 99.8%)
+  same caught 1.1     47.7%  (45.5% to 49.9%)
+  benchsane caught    93.7%  (90.1% to 96.7%)
+  same caught 1.05 minus benchsane caught: +6.0%  (+3.0% to +9.5%)
