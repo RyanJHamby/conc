@@ -51,3 +51,8 @@ for j in jobs:
         for x, y, key in zip(a, b, keys):
             if y > 1.05 * x:
                 print(f"  {n} {key}: {y / x:.3f}  {model(j)}")
+print("\nstored 200% with 14 runs, alerts by benchmark over all ordered pairs:")
+for n in names:
+    a, b = ([cost(j, n, s, 14) for j in jobs] for s in "ab")
+    c = collections.Counter(key for i, j in pairs for key, x, y in zip(sorted(jobs[0]["projects"][n]["a"]), a[i], b[j]) if y > 2 * x)
+    print(f"  {n}: {dict(c.most_common())}")

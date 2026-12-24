@@ -53,3 +53,11 @@ same job 105% false alarms with 14 runs:
   zap AccumulatedContext/Zap.Check: 1.088  Intel(R) Xeon(R) 6973P-C
   zap WithoutFields/Zap: 1.075  Intel(R) Xeon(R) 6975P-C
   zap WithoutFields/Zap: 1.058  Intel(R) Xeon(R) 6975P-C
+
+stored 200% with 14 runs, alerts by benchmark over all ordered pairs:
+  sqlite: {'app': 165, 'orindex': 17, 'cte': 8, 'orm': 1}
+  zstd: {'decompress level 3': 19, 'decompress level 9': 14, 'decompress level 1': 10}
+  snappy: {'BM_UIOVecSink/0': 339, 'BM_UIOVecSink/2': 64, 'BM_UIOVecSink/4': 58, 'BM_UIOVecSink/3': 1}
+  zap: {'AccumulatedContext/Zap.Sugar': 25, 'WithoutFields/Zap.Sugar': 16, 'AccumulatedContext/Zap.Check': 13, 'WithoutFields/Zap': 11, 'AccumulatedContext/Zap': 10, 'WithoutFields/Zap.Check': 10, 'AddingFields/Zap': 1}
+  hashbrown: {}
+  pydantic: {'test_list_of_models_validation[model_validate]': 2, 'test_list_of_models_validation[__init__]': 2}
