@@ -71,4 +71,5 @@ is still false for the maintainer, because the code is the same, and it counts a
 
 ## Changes
 
-None.
+- 2026-12-24, before batch 1: the build check found that the runner's newer cargo puts the benchmark binary in another
+  folder, so `run.py` now reads its path from cargo's output. No rule, benchmark or prediction changed.

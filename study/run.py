@@ -80,7 +80,7 @@ PROJECTS = {
         "run": "./zapbench -test.run xx -test.benchtime 200ms -test.bench '^Benchmark(WithoutFields|AccumulatedContext|AddingFields)$/^Zap(\\.Sugar|\\.Check)?$'"},
     "hashbrown": {
         "repo": "rust-lang/hashbrown", "commit": "838464314d0fac9e797c9dc1da99e5a4c07c54ae", "count": 7, "parse": bencher,
-        "setup": "cargo bench --bench bench --no-run && cp $(ls target/release/deps/bench-* | grep -v '\\.d$') hb",
+        "setup": "cargo bench --bench bench --no-run 2>&1 | tee build.log; cp \"$(sed -n 's/.*Executable.*(\\(.*\\))$/\\1/p' build.log)\" hb",
         "run": "./hb --bench --output-format bencher --noplot --sample-size 20 --warm-up-time 0.3 --measurement-time 1 "
                "'^((insert|grow_insert|insert_erase|lookup|lookup_fail)_foldhash_random|(insert|lookup)_foldhash_serial)$'"},
     "pydantic": {
