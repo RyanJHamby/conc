@@ -1,43 +1,39 @@
 name: benchsane field test
-# Field test of benchsane (github.com/RyanJHamby/benchsane) as a drop-in for this project's
-# github-action-benchmark step. Fork-only; nothing here runs upstream.
+# Study: how often do three benchmark alert rules fire when nothing changed? Fork-only; nothing here runs upstream.
+# study/DESIGN.md has the design, written before the runs. Each job times the same commits of six outside projects.
 on:
   workflow_dispatch:
     inputs:
-      aa:
-        description: run the base against itself (A/A)
-        type: boolean
-        default: false
-      base:
-        description: baseline ref
-        default: origin/main
-  pull_request:
+      batch:
+        description: batch number, sets the seeds
+        required: true
+      shards:
+        description: JSON list of shard numbers
+        default: "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]"
+      pairs:
+        default: "14"
+permissions:
+  contents: read
 jobs:
-  bench:
+  outside:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-      - uses: actions/setup-go@v5
-        with:
-          go-version: stable
-      - id: bs
-        uses: RyanJHamby/benchsane@main
-        with:
-          tool: go
-          output-file-path: bench_output.txt
-          run: make bench > bench_output.txt
-          base: ${{ inputs.base || github.event.pull_request.base.sha }}
-          aa: ${{ inputs.aa || false }}
-          max-minutes: 60
-          fail-on-alert: true
-      - if: always()
-        name: Print the report into the log
-        env:
-          REPORT: ${{ steps.bs.outputs.report }}
-          JSON: ${{ steps.bs.outputs.json }}
+          persist-credentials: false
+      - env:
+          BATCH: ${{ inputs.batch }}
+          SHARD: ${{ matrix.shard }}
+          PAIRS: ${{ inputs.pairs }}
         run: |
-          cat "$REPORT" || true
-          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('ELAPSED', d['elapsed_seconds'], 'BLOCKS', d['design']['blocks'], 'COUNTS', d['counts'])" "$JSON" || true
+          lscpu | grep "Model name"
+          python3 study/run.py "$RUNNER_TEMP/work" "outside-$BATCH-$SHARD.json" --pairs "$PAIRS" --seed "$((BATCH * 1000 + SHARD))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: outside-${{ inputs.batch }}-${{ matrix.shard }}
+          path: outside-*.json
